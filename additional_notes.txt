@@ -23,3 +23,16 @@ python src/quality_scoring.py \
   --output-report artifacts/quality_report.json
 
 4. Deduplicate so that we can keep data which is needed
+
+python src/deduplicate.py \  
+  --input artifacts/manifest_scored.parquet \
+  --output-manifest artifacts/manifest_curated.parquet \   
+  --output-report artifacts/dedup_report.json
+
+5. Create audit and export file to get train, val and test set
+
+python src/audit_and_export.py \
+  --input artifacts/manifest_curated.parquet \
+  --output-full artifacts/manifest_final.parquet \
+  --output-curated artifacts/curated_train_val_test.parquet \
+  --output-audit artifacts/curation_audit.json
