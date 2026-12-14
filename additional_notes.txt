@@ -16,3 +16,10 @@ python src/validator.py \
   --max-sync-ms 20.0
 
 3. Create a script to do quality scoring - to be precise - camera image quality (blur and exposure) and LiDAR scan density on validated frames.
+
+python src/quality_scoring.py \   
+  --input artifacts/manifest_validated.parquet \   
+  --output-manifest artifacts/manifest_scored.parquet \   
+  --output-report artifacts/quality_report.json
+
+4. Deduplicate so that we can keep data which is needed
