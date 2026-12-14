@@ -41,3 +41,37 @@ perception-data-curation/
 ├── pytest.ini
 ├── .gitignore
 └── README.md
+
+## Quickstart & Testing
+Tested on **Python 3.9.25** using `numpy`, `pandas`, `pyarrow`, `Pillow`, and `pytest`.
+
+Run unit tests:
+```bash
+pytest -v
+
+```bash
+python src/validator.py \
+  --input /work/dlclarge2/parits-master_thesis/perception_artifacts/manifest_raw.parquet \
+  --output-manifest artifacts/manifest_validated.parquet \
+  --output-report artifacts/validation_report.json \
+  --max-sync-ms 20.0
+
+python src/quality_scoring.py \
+  --input artifacts/manifest_validated.parquet \
+  --output-manifest artifacts/manifest_scored.parquet \
+  --output-report artifacts/quality_report.json
+
+python src/deduplicate.py \
+  --input artifacts/manifest_scored.parquet \
+  --output-manifest artifacts/manifest_curated.parquet \
+  --output-report artifacts/dedup_report.json
+
+python src/audit_and_export.py \
+  --input artifacts/manifest_curated.parquet \
+  --output-full artifacts/manifest_final.parquet \
+  --output-curated artifacts/curated_train_val_test.parquet \
+  --output-audit artifacts/curation_audit.json
+
+  ## Design Decisions & Next Steps
+- **Non-destructive boolean flags in Parquet:** Rows are retained with explicit flag columns (`is_valid`, `low_blur_quality`, `low_lidar_density`, `is_near_duplicate`, `is_final_curated`) so thresholds can be audited or re-tuned without re-parsing raw sensor files.
+- **Planned extensions:** Multi-drive batch curation across additional KITTI sequences, keyframe-to-keyframe displacement reporting in `audit_and_export.py`, and GitHub Actions CI for automated `pytest` checks.
