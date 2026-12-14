@@ -36,3 +36,6 @@ python src/audit_and_export.py \
   --output-full artifacts/manifest_final.parquet \
   --output-curated artifacts/curated_train_val_test.parquet \
   --output-audit artifacts/curation_audit.json
+
+6. create test script and run them using pytest
+PYTHONPATH=. pytest -v
