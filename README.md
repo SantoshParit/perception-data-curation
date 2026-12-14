@@ -26,6 +26,8 @@ Raw sensor logs from autonomous vehicles and mobile robots contain missing files
 | **Deduplication** | `16` | `92` | Median step displacement was `~0.13 m` (`1.0 m` min motion + `dHash` Hamming `<= 6`) |
 | **Final Curated Split** | `16` (`14.04%` retained) | `98` total (`85.96%` pruned) | `11` train (`70%`), `2` val (`15%`), `3` test (`15%`) |
 
+![Perception Data Curation Before vs. After](docs/assets/curation_before_vs_after.png)
+
 ### Before vs. After Metric Highlights
 
 - **LiDAR point count (median):** `122,263.0` (raw) -> `122,602.0` (curated)
