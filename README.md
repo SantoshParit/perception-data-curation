@@ -1,5 +1,7 @@
 # Perception Data Curation Pipeline
 
+[![CI](https://github.com/<OWNER>/perception-data-curation/actions/workflows/ci.yml/badge.svg)](https://github.com/SantoshParit/perception-data-curation/actions/workflows/ci.yml)
+
 An end-to-end data curation and quality-gating pipeline for multi-sensor autonomous driving and robotics perception data (cameras, LiDAR scans, and GPS/IMU telemetry), built in Python and backed by Apache Parquet manifests.
 
 ## Why This Project Exists
