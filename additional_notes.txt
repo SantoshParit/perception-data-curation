@@ -1,0 +1,8 @@
+downloaded following data from kitt:
+I downloaded kitti unrectified and unsynched data from : https://s3.eu-central-1.amazonaws.com/avg-kitti/raw_data/2011_09_26_drive_0001/2011_09_26_drive_0001_extract.zip
+
+1. create a parquet file:
+python3 src/ingest.py \
+  --drive-dir /work/dlclarge2/parits-master_thesis/repos/datasets/kitti/2011_09_26/2011_09_26_drive_0001_extract \
+  --drive-id kitti_2011_09_26_0001_extract \
+  --output /work/dlclarge2/parits-master_thesis/perception_artifacts/manifest_raw.parquet
