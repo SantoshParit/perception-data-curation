@@ -14,3 +14,5 @@ python src/validator.py \
   --output-manifest /work/dlclarge2/parits-master_thesis/repos/projects/perception-data-curation/artifacts/manifest_validated.parquet \   
   --output-report /work/dlclarge2/parits-master_thesis/repos/projects/perception-data-curation/artifacts/validation_report.json \
   --max-sync-ms 20.0
+
+3. Create a script to do quality scoring - to be precise - camera image quality (blur and exposure) and LiDAR scan density on validated frames.
