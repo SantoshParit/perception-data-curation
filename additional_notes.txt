@@ -6,3 +6,11 @@ python3 src/ingest.py \
   --drive-dir /work/dlclarge2/parits-master_thesis/repos/datasets/kitti/2011_09_26/2011_09_26_drive_0001_extract \
   --drive-id kitti_2011_09_26_0001_extract \
   --output /work/dlclarge2/parits-master_thesis/perception_artifacts/manifest_raw.parquet
+
+2. write a validator script to get a clean parquet file.
+
+python src/validator.py \
+  --input /work/dlclarge2/parits-master_thesis/repos/projects/perception-data-curation/artifacts/manifest_raw.parquet \   
+  --output-manifest /work/dlclarge2/parits-master_thesis/repos/projects/perception-data-curation/artifacts/manifest_validated.parquet \   
+  --output-report /work/dlclarge2/parits-master_thesis/repos/projects/perception-data-curation/artifacts/validation_report.json \
+  --max-sync-ms 20.0
