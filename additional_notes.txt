@@ -39,3 +39,14 @@ python src/audit_and_export.py \
 
 6. create test script and run them using pytest
 PYTHONPATH=. pytest -v
+
+7. update CI runs
+8. create a summar report
+
+python src/plot_curation_summary.py \
+  --raw-manifest /work/dlclarge2/parits-master_thesis/perception_artifacts/manifest_raw.parquet \
+  --scored-manifest artifacts/manifest_scored.parquet \
+  --final-manifest artifacts/manifest_final.parquet \
+  --audit-json artifacts/curation_audit.json \
+  --output artifacts/curation_before_vs_after.png \
+  --svg
